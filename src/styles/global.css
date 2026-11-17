@@ -346,6 +346,17 @@ body.prose main img {
   background: var(--blog-surface);
 }
 
+body.prose main .results-table-render {
+  margin-top: 18px;
+  margin-bottom: 28px;
+}
+
+body.prose main .results-table-render img {
+  border: 0;
+  border-radius: 0;
+  background: #fff;
+}
+
 body.prose main figcaption,
 body.prose main .caption {
   color: var(--blog-ink-2);

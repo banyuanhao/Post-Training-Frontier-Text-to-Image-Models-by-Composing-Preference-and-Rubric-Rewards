@@ -93,8 +93,8 @@ Finally, we found that models trained with different reward configurations often
 The following examples compare images generated with and without the anti-reward-hack reward. We observe a photorealistic hacking mode during training: the model can make a result look like a realistic photograph even when the prompt asks for a non-photographic style. The anti-reward-hack gate suppresses this shortcut while retaining the gains from preference and rubric rewards.
 
 <div className="wide-figure anti-hack-grid">
-  <img src={antiHackComparison.src} alt="Two-row, three-column comparison of base, a model without anti-reward-hack gating, and the final model on a girl prompt and a pixel-art prompt." />
-  <p className="caption">Anti-reward-hack examples on the girl and pixel-art prompts. Columns show the base model, a model without anti-reward-hack gating, and the final model.</p>
+  <img src={antiHackComparison.src} alt="Six-row, three-column comparison of base, a model without anti-reward-hack gating, and the final model on prompts including an Elsa Beskow-style girl, pixel-art corgi, cartoon femur-bone illustration, 2D-style Grand Canyon, baby chick dentist comic, and purple bonsai watercolor." />
+  <p className="caption">Anti-reward-hack examples. Rows show the girl, pixel-art corgi, cartoon bone, 2D-style Grand Canyon, baby-chick comic, and purple-bonsai examples. Columns show the base model, a model without anti-reward-hack gating, and the final model.</p>
 </div>
 
 ## Qualitative Examples
@@ -110,15 +110,9 @@ The following visual examples compare images generated before and after post-tra
 
 We train on 10K real user prompts sampled from Arena and evaluate on a held-out set of 1K Arena prompts. For each checkpoint, we compare the post-trained model against the frozen base model using the MMRBv2 pairwise evaluation protocol, with Gemini-3.5-Flash as the judge. Each image pair is evaluated in both presentation orders to reduce position bias, and we report the resulting win rate against the base model.
 
-| Method | Arena RM | PickScore |
-| :--- | ---: | ---: |
-| DiffusionNFT baseline | 0.290 | 0.290 |
-| Faithfulness only | 0.366 | 0.366 |
-| Arena-T2I-Hard | 0.589 | 0.577 |
-| Preference only | 0.507 | 0.461 |
-| **Stage 1: preference + faithfulness + constraint** | **0.642** | **0.581** |
-| **Stage 2: + anti-hack veto** | **0.635** | **0.571** |
-| **Stage 3: weight-space soup** | **0.660** | **0.626** |
+<div className="results-table-render">
+  <img src="offline-results-table.svg" alt="Offline benchmark results comparing Preference only, Arena-T2I-Hard, adding the constraint reward, adding hack prevention, and weight ensembling under Arena RM and PickScore." />
+</div>
 
 The results show a clear progression. Optimizing preference alone is not sufficient; adding the faithfulness reward substantially improves performance, introducing the intent-gated constraint reward further raises the win rate to 64.2%, and ensembling policies trained with complementary reward configurations gives the strongest result, reaching 66.0% win rate with Arena RM. The same recipe also holds when using an open-source reward model such as PickScore.
 
